@@ -228,18 +228,23 @@
   }
 
   async function startMusic() {
-    isPlaying = true;
-    musicToggle.classList.add('playing');
-    if (!useSynthFallback && mantraAudio) {
-      try {
-        mantraAudio.volume = 0.65;
-        await mantraAudio.play();
-        return;
-      } catch (_) {
+    if (!mantraAudio) return;
+    try {
+      mantraAudio.volume = 0.75;
+      await mantraAudio.play();
+      isPlaying = true;
+      musicToggle.classList.add('playing');
+    } catch (err) {
+      if (err && err.name === 'NotAllowedError') {
+        isPlaying = false;
+        musicToggle.classList.remove('playing');
+      } else if (!useSynthFallback) {
         useSynthFallback = true;
+        isPlaying = true;
+        musicToggle.classList.add('playing');
+        startSynthMantra();
       }
     }
-    startSynthMantra();
   }
 
   function stopMusic() {
@@ -253,6 +258,17 @@
     if (isPlaying) stopMusic();
     else startMusic();
   });
+
+  // Try immediate autoplay on site open; if browser blocks unmuted autoplay,
+  // start instantly on the very first tap/click anywhere on the screen.
+  startMusic();
+  const unlockAudioOnFirstTap = () => {
+    if (!isPlaying) startMusic();
+    document.removeEventListener('pointerdown', unlockAudioOnFirstTap);
+    document.removeEventListener('touchstart', unlockAudioOnFirstTap);
+  };
+  document.addEventListener('pointerdown', unlockAudioOnFirstTap, { passive: true });
+  document.addEventListener('touchstart', unlockAudioOnFirstTap, { passive: true });
 
   // ==================== 6. 3D TEMPLE DOOR ENTRANCE ====================
   openDoorBtn.addEventListener('click', () => {
