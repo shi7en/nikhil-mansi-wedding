@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#3A0B12" />
+  <title>शुभ विवाह | चि. निखिल ❋ सौ.कां. मानसी</title>
+  <meta name="description" content="श्रीनाथ जी की कृपा एवं बाबा महाकाल के आशीर्वाद से चि. निखिल (प्रियांश) एवं सौ.कां. मानसी (आयुषी) के मंगल परिणयोत्सव का स्नेह निमंत्रण — 27 से 29 जनवरी 2027, उज्जैन।" />
+  <meta property="og:title" content="शुभ विवाह निमंत्रण | चि. निखिल ❋ सौ.कां. मानसी" />
+  <meta property="og:description" content="27 - 29 जनवरी 2027 | श्री दशा नीमा धर्मशाला, क्षीर सागर, उज्जैन (म.प्र.)" />
+  <meta property="og:type" content="website" />
+
+  <!-- Stylish Ornamental Hindi & Royal English Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Cormorant+Garamond:ital,wght@0,600;1,500;1,600&family=Gotu&family=Kalam:wght@400;700&family=Rozha+One&family=Tiro+Devanagari+Hindi:ital@0;1&family=Yatra+One&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="theme-home">
+  <!-- Subtle Theme-Matched Floating Petals / Sparkles Canvas -->
+  <canvas id="fx-canvas" aria-hidden="true"></canvas>
+
+  <!-- ==================== 3D TEMPLE DOOR ENTRANCE (Inspired by thesurajdev/wedding-invite) ==================== -->
+  <section id="door-scene" class="door-scene temple-gate" role="dialog" aria-label="Temple Door Entrance">
+    <div class="glow-inside" aria-hidden="true"></div>
+
+    <!-- Left Wooden Carved Door -->
+    <div class="door-leaf left wood-grain knock-left">
+      <div class="grain-overlay"></div>
+      <div class="door-panel wood-grain-panel panel-inlay">
+        <div class="panel-inlay-inner"></div>
+        <span class="door-motif">ॐ</span>
+      </div>
+      <div class="brass-handle left-handle"></div>
+    </div>
+
+    <!-- Right Wooden Carved Door -->
+    <div class="door-leaf right wood-grain knock-right">
+      <div class="grain-overlay"></div>
+      <div class="door-panel wood-grain-panel panel-inlay">
+        <div class="panel-inlay-inner"></div>
+        <span class="door-motif">卐</span>
+      </div>
+      <div class="brass-handle right-handle"></div>
+    </div>
+
+    <!-- Center Ganesh & Tap Prompt -->
+    <div class="door-center-overlay">
+      <div class="diya-row" aria-hidden="true">
+        <span class="diya-flame">🪔</span>
+      </div>
+      <p class="door-ganesh" data-hi="|| श्री गणेशाय नमः ||" data-en="|| Shri Ganeshaya Namah ||">|| श्री गणेशाय नमः ||</p>
+      <p class="door-mantra" data-hi="वक्रतुण्ड महाकाय, सूर्यकोटि समप्रभः ।<br>निर्विघ्नं कुरुमे देव, सर्वकार्येषु सर्वदा ॥" data-en="Vakratunda Mahakaya, Suryakoti Samaprabha |<br>Nirvighnam Kuru Me Deva, Sarva-Karyeshu Sarvada ||">
+        वक्रतुण्ड महाकाय, सूर्यकोटि समप्रभः ।<br>निर्विघ्नं कुरुमे देव, सर्वकार्येषु सर्वदा ॥
+      </p>
+
+      <div id="personalized-welcome" class="personalized-welcome hidden">
+        <span class="guest-badge" id="guest-greeting-text"></span>
+      </div>
+
+      <h1 class="door-couple" data-hi="निखिल ❋ मानसी" data-en="Nikhil ❋ Mansi">निखिल ❋ मानसी</h1>
+      <p class="door-date" data-hi="27 – 29 जनवरी 2027 • उज्जैन" data-en="27 – 29 January 2027 • Ujjain">27 – 29 जनवरी 2027 • उज्जैन</p>
+
+      <button id="open-door-btn" class="door-open-btn knock-hint" type="button">
+        <span data-hi="द्वार खोलें • शुभ निमंत्रण" data-en="Tap to Open Invitation">द्वार खोलें • शुभ निमंत्रण</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- ==================== FLOATING TOP CONTROLS & STORY STRIP ==================== -->
+  <header class="app-header" id="app-header" aria-hidden="true">
+    <div class="top-controls">
+      <button id="music-toggle" class="pill-btn music-btn" type="button">
+        <span class="eq-bars" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span data-hi="वक्रतुण्ड महाकाय" data-en="Ganesh Mantra">वक्रतुण्ड महाकाय</span>
+      </button>
+      <div class="top-right-btns">
+        <button id="share-link-btn" class="pill-btn" type="button">
+          <span>✨</span>
+          <span data-hi="गेस्ट लिंक" data-en="Guest Link">गेस्ट लिंक</span>
+        </button>
+        <button id="lang-toggle" class="pill-btn" type="button">EN</button>
+      </div>
+    </div>
+
+    <!-- Horizontal Story Tabs for Event Pages -->
+    <nav class="story-nav" id="story-nav" aria-label="Event Pages">
+      <button class="story-pill active" data-target="0" type="button"><span data-hi="स्वागत" data-en="Welcome">स्वागत</span></button>
+      <button class="story-pill" data-target="1" type="button"><span data-hi="दादी आशीष" data-en="Blessings">दादी आशीष</span></button>
+      <button class="story-pill" data-target="2" type="button"><span data-hi="माता पूजन" data-en="Mata Pujan">माता पूजन</span></button>
+      <button class="story-pill" data-target="3" type="button"><span data-hi="गणेश पूजन" data-en="Ganesh">गणेश पूजन</span></button>
+      <button class="story-pill" data-target="4" type="button"><span data-hi="हल्दी-मण्डप" data-en="Haldi">हल्दी-मण्डप</span></button>
+      <button class="story-pill" data-target="5" type="button"><span data-hi="मामेरा-मेहंदी" data-en="Mehndi">मामेरा-मेहंदी</span></button>
+      <button class="story-pill" data-target="6" type="button"><span data-hi="संगीत निशा" data-en="Sangeet">संगीत निशा</span></button>
+      <button class="story-pill" data-target="7" type="button"><span data-hi="बारात व परिवार" data-en="Baraat &amp; Family">बारात व परिवार</span></button>
+    </nav>
+  </header>
+
+  <!-- ==================== MULTI-PAGE THEMED DECK ==================== -->
+  <main id="pages-deck" class="pages-deck hidden-main">
+
+    <!-- PAGE 0: WELCOME / GROOM & PARENTS / COUPLE -->
+    <section class="event-page active" data-page="0" data-theme="theme-home">
+      <div class="page-inner">
+        <div class="ornament-divider">❋ ✦ ❋</div>
+        <p class="shloka-small" data-hi="ॐ कृष्णाय वासुदेवाय हरये परमात्मनेः ।<br>प्रणतः क्लेशनाशाय गोविन्दाय नमो नमः ॥" data-en="Om Krishnaya Vasudevaya Haraye Paramatmane |<br>Pranatah Kleshanashaya Govindaya Namo Namah ||">
+          ॐ कृष्णाय वासुदेवाय हरये परमात्मनेः ।<br>प्रणतः क्लेशनाशाय गोविन्दाय नमो नमः ॥
+        </p>
+
+        <p class="guest-hero" id="hero-guest-line" data-hi="स्नेही स्वजन," data-en="Dear Loved Ones,">स्नेही स्वजन,</p>
+        <p class="sub-blessings" data-hi="श्रीनाथ जी की कृपा, बाबा महाकाल के आशीर्वाद से शुभ प्रसंग आया है,<br>मिलन है दो परिवारों का, संग खुशी मनाने का प्रसंग है..." data-en="With the grace of Shrinath Ji &amp; blessings of Baba Mahakal,<br>two families unite in joyous celebration...">
+          श्रीनाथ जी की कृपा, बाबा महाकाल के आशीर्वाद से शुभ प्रसंग आया है,<br>मिलन है दो परिवारों का, संग खुशी मनाने का प्रसंग है...
+        </p>
+
+        <!-- Groom Cutout Showcase (ONLY here, clean without background clutter) -->
+        <div class="cutout-stage groom-stage">
+          <div class="halo-ring" aria-hidden="true"></div>
+          <img class="cutout-img groom-cutout" src="images/groom.jpg" data-cutout="images/groom-cutout.png" alt="चि. निखिल (प्रियांश)" />
+        </div>
+
+        <!-- Couple Details -->
+        <div class="couple-stack">
+          <div class="royal-card">
+            <span class="tag-pill" data-hi="वर (Groom)" data-en="The Groom">वर (Groom)</span>
+            <h2 class="hindi-display" data-hi="चि. निखिल (प्रियांश)" data-en="Chi. Nikhil (Priyansh)">चि. निखिल (प्रियांश)</h2>
+            <p data-hi="<strong>सुपोत्र :</strong> सूरजबाई – स्व. श्री कन्हैयालाल जी नीमा" data-en="<strong>Grandson of :</strong> Surajbai – Late Shri Kanhaiyalal Ji Neema"><strong>सुपोत्र :</strong> सूरजबाई – स्व. श्री कन्हैयालाल जी नीमा</p>
+            <p data-hi="<strong>सुपुत्र :</strong> मदनमोहन – सौ. निर्मला नीमा" data-en="<strong>Son of :</strong> Madanmohan – Sau. Nirmala Neema"><strong>सुपुत्र :</strong> मदनमोहन – सौ. निर्मला नीमा</p>
+          </div>
+
+          <div class="sang-badge" data-hi="संग" data-en="Weds">संग</div>
+
+          <div class="royal-card">
+            <span class="tag-pill" data-hi="वधू (Bride)" data-en="The Bride">वधू (Bride)</span>
+            <h2 class="hindi-display" data-hi="सौ.कां. मानसी (आयुषी)" data-en="Sau. Ka. Mansi (Aayushi)">सौ.कां. मानसी (आयुषी)</h2>
+            <p data-hi="<strong>सुपोत्री :</strong> श्रीमती प्रेमवतीबाई – स्व. श्री उमाशंकर जी नेमा" data-en="<strong>Granddaughter of :</strong> Smt. Premwatibai – Late Shri Umashankar Ji Nema"><strong>सुपोत्री :</strong> श्रीमती प्रेमवतीबाई – स्व. श्री उमाशंकर जी नेमा</p>
+            <p data-hi="<strong>सुपुत्री :</strong> श्री राजकुमार जी – सौ. रश्मि नेमा (जबलपुर)" data-en="<strong>Daughter of :</strong> Shri Rajkumar Ji – Sau. Rashmi Nema (Jabalpur)"><strong>सुपुत्री :</strong> श्री राजकुमार जी – सौ. रश्मि नेमा (जबलपुर)</p>
+          </div>
+        </div>
+
+        <!-- Parents Cutout Showcase -->
+        <div class="royal-card parents-showcase">
+          <div class="cutout-stage parents-stage">
+            <img class="cutout-img parents-cutout" src="images/parents.jpg" data-cutout="images/parents-cutout.png" alt="मदनमोहन जी एवं सौ. निर्मला नीमा" />
+          </div>
+          <p class="parents-caption" data-hi="स्नेहिल आमंत्रण : मदनमोहन – सौ. निर्मला नीमा एवं समस्त नीमा परिवार" data-en="Cordial Invitation: Madanmohan – Sau. Nirmala Neema &amp; Family">स्नेहिल आमंत्रण : मदनमोहन – सौ. निर्मला नीमा एवं समस्त नीमा परिवार</p>
+        </div>
+
+        <!-- Countdown -->
+        <div class="countdown-box">
+          <p class="cd-heading" data-hi="मंगल परिणयोत्सव में शेष समय" data-en="Countdown to the Wedding">मंगल परिणयोत्सव में शेष समय</p>
+          <div class="cd-grid">
+            <div class="cd-cell"><span id="cd-days">00</span><small data-hi="दिन" data-en="Days">दिन</small></div>
+            <div class="cd-cell"><span id="cd-hours">00</span><small data-hi="घंटे" data-en="Hrs">घंटे</small></div>
+            <div class="cd-cell"><span id="cd-mins">00</span><small data-hi="मिनट" data-en="Mins">मिनट</small></div>
+            <div class="cd-cell"><span id="cd-secs">00</span><small data-hi="सेकंड" data-en="Secs">सेकंड</small></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 1: 2 DADI BLESSINGS (LARGE & PROMINENT) -->
+    <section class="event-page" data-page="1" data-theme="theme-dadi">
+      <div class="page-inner">
+        <span class="event-pill" data-hi="परिवार का पावन आशीर्वाद" data-en="Sacred Family Blessings">परिवार का पावन आशीर्वाद</span>
+        <h2 class="page-title" data-hi="आशीर्वाद दाता" data-en="Elders' Blessings">आशीर्वाद दाता</h2>
+        <p class="page-sub" data-hi="बड़ों के आशीर्वाद से ही जीवन का हर शुभ प्रसंग सार्थक होता है" data-en="Every auspicious beginning is blessed by our beloved grandmothers">बड़ों के आशीर्वाद से ही जीवन का हर शुभ प्रसंग सार्थक होता है</p>
+
+        <!-- LARGE, PROMINENT 2 DADI SHOWCASE -->
+        <div class="dadi-grand-stage">
+          <div class="dadi-aura" aria-hidden="true"></div>
+          <img class="cutout-img dadi-cutout" src="images/dadi-blessings.jpg" data-cutout="images/dadi-cutout.png" alt="दादी जी का आशीर्वाद" />
+        </div>
+
+        <div class="royal-card dadi-card">
+          <p class="dadi-names" data-hi="श्रीमती हीरामणिबाई नीमा<br>श्रीमती सूरजबाई नीमा<br>श्रीमती सरोज नीमा" data-en="Smt. Heeramanibai Neema<br>Smt. Surajbai Neema<br>Smt. Saroj Neema">
+            श्रीमती हीरामणिबाई नीमा<br>श्रीमती सूरजबाई नीमा<br>श्रीमती सरोज नीमा
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 2: MATA PUJAN (DEVI MANDIR SINDOOR THEME) -->
+    <section class="event-page" data-page="2" data-theme="theme-mata">
+      <div class="page-inner">
+        <div class="sacred-icon" aria-hidden="true">🪔</div>
+        <span class="event-pill" data-hi="बुधवार, 27 जनवरी 2027 • सुबह 10:30 बजे" data-en="Wed, 27 Jan 2027 • 10:30 AM">बुधवार, 27 जनवरी 2027 • सुबह 10:30 बजे</span>
+        <h2 class="page-title" data-hi="माता पूजन" data-en="Mata Pujan">माता पूजन</h2>
+
+        <div class="theme-card">
+          <p class="poetic-verse" data-hi="“मातारानी के चरणों में, हम शीश नवाते है,<br>शुभ विवाह से पहले आज, माता पूजन को जाते है।”" data-en="“Bowing at the feet of Matarani,<br>Before the auspicious wedding, we begin with Mata Pujan.”">
+            “मातारानी के चरणों में, हम शीश नवाते है,<br>शुभ विवाह से पहले आज, माता पूजन को जाते है।”
+          </p>
+          <p class="venue-line" data-hi="📍 स्थान : निज निवास" data-en="📍 Venue : Nij Niwas (Home)">📍 स्थान : निज निवास</p>
+          <a class="cal-link-btn" target="_blank" rel="noopener" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Mata+Pujan+-+Nikhil+%26+Mansi&dates=20270127T103000/20270127T123000&location=Nij+Niwas%2C+Ujjain" data-hi="📅 Google Calendar में जोड़ें" data-en="📅 Add to Google Calendar">📅 Google Calendar में जोड़ें</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 3: SHRI GANESH PUJAN (SACRED SAFFRON THEME) -->
+    <section class="event-page" data-page="3" data-theme="theme-ganesh">
+      <div class="page-inner">
+        <div class="sacred-icon" aria-hidden="true">🌺</div>
+        <span class="event-pill" data-hi="गुरुवार, 28 जनवरी 2027 • सुबह 10:30 बजे" data-en="Thu, 28 Jan 2027 • 10:30 AM">गुरुवार, 28 जनवरी 2027 • सुबह 10:30 बजे</span>
+        <h2 class="page-title" data-hi="श्री गणेश पूजन" data-en="Shri Ganesh Pujan">श्री गणेश पूजन</h2>
+
+        <div class="theme-card">
+          <p class="poetic-verse" data-hi="“गौरी पुत्र गणेश जी, आओ हमारे द्वार,<br>रिद्धी-सिद्धी संग पधारके पुरण करजो काज।”" data-en="“Lord Ganesha, son of Gauri, bless our home,<br>Arrive with Riddhi-Siddhi and fulfill this auspicious occasion.”">
+            “गौरी पुत्र गणेश जी, आओ हमारे द्वार,<br>रिद्धी-सिद्धी संग पधारके पुरण करजो काज।”
+          </p>
+          <a class="cal-link-btn" target="_blank" rel="noopener" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Ganesh+Pujan+-+Nikhil+Wedding&dates=20270128T103000/20270128T120000&location=Ujjain" data-hi="📅 Google Calendar में जोड़ें" data-en="📅 Add to Google Calendar">📅 Google Calendar में जोड़ें</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 4: HALDI, GRIH SHANTI & MANDAP (HALDI YELLOW MARIGOLD THEME) -->
+    <section class="event-page" data-page="4" data-theme="theme-haldi">
+      <div class="page-inner">
+        <div class="sacred-icon" aria-hidden="true">🌼</div>
+        <span class="event-pill" data-hi="गुरुवार, 28 जनवरी 2027 • दोपहर 12:30 बजे" data-en="Thu, 28 Jan 2027 • 12:30 PM">गुरुवार, 28 जनवरी 2027 • दोपहर 12:30 बजे</span>
+        <h2 class="page-title" data-hi="हल्दी, गृह शान्ति एवं मण्डप" data-en="Haldi, Grih Shanti &amp; Mandap">हल्दी, गृह शान्ति एवं मण्डप</h2>
+
+        <div class="theme-card haldi-card">
+          <p class="poetic-verse" data-hi="“घर-आंगन में शान्ती हों, वरसे प्रभु का प्यार,<br>गृहशान्ति के पूजन में, आए सपरिवार।”" data-en="“May peace &amp; divine love shower upon our home,<br>Join us with your family for Grih Shanti &amp; Mandap.”">
+            “घर-आंगन में शान्ती हों, वरसे प्रभु का प्यार,<br>गृहशान्ति के पूजन में, आए सपरिवार।”
+          </p>
+          <a class="cal-link-btn" target="_blank" rel="noopener" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Grih+Shanti+%26+Mandap+-+Nikhil+Wedding&dates=20270128T123000/20270128T143000&location=Ujjain" data-hi="📅 Google Calendar में जोड़ें" data-en="📅 Add to Google Calendar">📅 Google Calendar में जोड़ें</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 5: MAMERA & MEHNDI (MEHNDI EMERALD GREEN THEME) -->
+    <section class="event-page" data-page="5" data-theme="theme-mehndi">
+      <div class="page-inner">
+        <div class="sacred-icon" aria-hidden="true">🌿</div>
+        <span class="event-pill" data-hi="गुरुवार, 28 जनवरी 2027 • दोपहर 3:00 बजे" data-en="Thu, 28 Jan 2027 • 3:00 PM">गुरुवार, 28 जनवरी 2027 • दोपहर 3:00 बजे</span>
+        <h2 class="page-title" data-hi="मामेरा एवं मेहंदी उत्सव" data-en="Mamera &amp; Mehndi">मामेरा एवं मेहंदी उत्सव</h2>
+
+        <div class="theme-card mehndi-card">
+          <p class="poetic-verse" data-hi="“खुशियों की सौगात संग, बंधी नेह की डोर,<br>आपके आशीष से, महके जीवन भोर।”" data-en="“With gifts of joy and bonds of affection,<br>May your blessings brighten the dawn of their new life.”">
+            “खुशियों की सौगात संग, बंधी नेह की डोर,<br>आपके आशीष से, महके जीवन भोर।”
+          </p>
+          <div class="highlight-note" data-hi="✨ मामेरा : श्रीमान् अभय स्व. गोरधनदास जी महाजन, खरगोन वालों के यहां से आयेगा।" data-en="✨ Mamera from: Shri Abhay Late Gordhandas Ji Mahajan, Khargone.">
+            ✨ मामेरा : श्रीमान् अभय स्व. गोरधनदास जी महाजन, खरगोन वालों के यहां से आयेगा।
+          </div>
+          <a class="cal-link-btn" target="_blank" rel="noopener" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Mamera+-+Nikhil+Wedding&dates=20270128T150000/20270128T173000&location=Ujjain" data-hi="📅 Google Calendar में जोड़ें" data-en="📅 Add to Google Calendar">📅 Google Calendar में जोड़ें</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 6: SANGEET NISHA (ROYAL INDIGO & GOLD STARLIGHT THEME) -->
+    <section class="event-page" data-page="6" data-theme="theme-sangeet">
+      <div class="page-inner">
+        <div class="sacred-icon" aria-hidden="true">🎶</div>
+        <span class="event-pill" data-hi="गुरुवार, 28 जनवरी 2027 • रात 8:00 बजे" data-en="Thu, 28 Jan 2027 • 8:00 PM">गुरुवार, 28 जनवरी 2027 • रात 8:00 बजे</span>
+        <h2 class="page-title" data-hi="संगीत निशा" data-en="Sangeet Nisha">संगीत निशा</h2>
+
+        <div class="theme-card sangeet-card">
+          <p class="poetic-verse" data-hi="“शहनाई और ढोलक की गूंजे मधुर तान,<br>संगीत निशा में पधारकर, बढ़ाएं हमारी शान।”" data-en="“Melodies of Shehnai and beats of Dholak echo in the air,<br>Grace our Sangeet Night and make it unforgettable.”">
+            “शहनाई और ढोलक की गूंजे मधुर तान,<br>संगीत निशा में पधारकर, बढ़ाएं हमारी शान।”
+          </p>
+          <a class="cal-link-btn" target="_blank" rel="noopener" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Sangeet+Nisha+-+Nikhil+%26+Mansi&dates=20270128T200000/20270128T233000&location=Ujjain" data-hi="📅 Google Calendar में जोड़ें" data-en="📅 Add to Google Calendar">📅 Google Calendar में जोड़ें</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 7: BARAAT, AASHIRWAD SAMAROH, KIDS & FAMILY (NO RSVP) -->
+    <section class="event-page" data-page="7" data-theme="theme-baraat">
+      <div class="page-inner">
+        <span class="event-pill" data-hi="शुक्रवार, 29 जनवरी 2027 • रात्रि 8:00 बजे से" data-en="Fri, 29 Jan 2027 • 8:00 PM Onwards">शुक्रवार, 29 जनवरी 2027 • रात्रि 8:00 बजे से</span>
+        <h2 class="page-title" data-hi="आशीर्वाद समारोह एवं स्वरुचि भोज" data-en="Aashirwad Samaroh &amp; Dinner">आशीर्वाद समारोह एवं स्वरुचि भोज</h2>
+
+        <div class="royal-card venue-box">
+          <h3 class="hindi-display" data-hi="📍 &quot;श्री दशा नीमा धर्मशाला&quot;" data-en="📍 &quot;Shri Dasha Neema Dharmashala&quot;">📍 "श्री दशा नीमा धर्मशाला"</h3>
+          <p data-hi="क्षीर सागर, उज्जैन (म.प्र.) • रात्रि 8 बजे से आपके आगमन तक" data-en="Kshir Sagar, Ujjain (M.P.) • 8:00 PM Onwards">क्षीर सागर, उज्जैन (म.प्र.) • रात्रि 8 बजे से आपके आगमन तक</p>
+          <div class="highlight-note" data-hi="🐎 बारात : श्रीमान् राजकुमार जी नेमा के यहां नीमा धर्मशाला, क्षीर सागर, उज्जैन जायेगी।" data-en="🐎 Baraat : Will proceed to Shri Rajkumar Ji Nema at Neema Dharmashala, Kshir Sagar, Ujjain.">
+            🐎 बारात : श्रीमान् राजकुमार जी नेमा के यहां नीमा धर्मशाला, क्षीर सागर, उज्जैन जायेगी।
+          </div>
+          <div class="action-row">
+            <a class="cal-link-btn primary" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Shri+Dasha+Neema+Dharmashala+Kshir+Sagar+Ujjain+Madhya+Pradesh" data-hi="🗺️ Google Maps देखें" data-en="🗺️ Open Google Maps">🗺️ Google Maps देखें</a>
+            <a class="cal-link-btn" target="_blank" rel="noopener" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Aashirwad+Samaroh+-+Nikhil+%26+Mansi&dates=20270129T200000/20270129T235900&location=Shri+Dasha+Neema+Dharmashala%2C+Kshir+Sagar%2C+Ujjain%2C+MP" data-hi="📅 Calendar" data-en="📅 Calendar">📅 Calendar</a>
+          </div>
+        </div>
+
+        <!-- Kids Special Manuhar -->
+        <div class="royal-card kids-card">
+          <h3 class="hindi-display" data-hi="विशेष मनुहार" data-en="Special Invite from the Kids">विशेष मनुहार</h3>
+          <p class="poetic-verse small" data-hi="“नन्हें-नन्हें पांव हमारे कैसे आए बुलाने को,<br>चाचू की शादी में भूल न जाना आने को।”<br><strong>— चार्मी, तक्षय</strong>" data-en="“Don't forget to come to our Chachu's wedding!”<br><strong>— Charmi, Takshya</strong>">
+            “नन्हें-नन्हें पांव हमारे कैसे आए बुलाने को,<br>चाचू की शादी में भूल न जाना आने को।”<br><strong>— चार्मी, तक्षय</strong>
+          </p>
+          <p class="poetic-verse small" data-hi="“मीठी-मीठी सर्दी है, सर्दी से न घबराना,<br>हमारे मामा की शादी में जरूर-जरूर आना।”<br><strong>— सौम्या, विवान, विदयांशी, वर्तिका</strong>" data-en="“Don't let the winter chill stop you, do come to our Mama's wedding!”<br><strong>— Saumya, Vivan, Vidyanshi, Vartika</strong>">
+            “मीठी-मीठी सर्दी है, सर्दी से न घबराना,<br>हमारे मामा की शादी में जरूर-जरूर आना।”<br><strong>— सौम्या, विवान, विदयांशी, वर्तिका</strong>
+          </p>
+        </div>
+
+        <!-- Family Directory -->
+        <div class="royal-card family-compact">
+          <h3 class="hindi-display" data-hi="स्नेहिल परिवार" data-en="Our Family">स्नेहिल परिवार</h3>
+          <p><strong data-hi="विनीत :" data-en="Hosts:">विनीत :</strong> <span data-hi="मदनमोहन–सौ. निर्मला नीमा, संजय–सौ. किरण नीमा, अभय–सौ. मधु नीमा, विजय–सौ. अनिता नीमा, देवेन्द्र–सौ. ज्योति नीमा" data-en="Madanmohan–Sau. Nirmala, Sanjay–Sau. Kiran, Abhay–Sau. Madhu, Vijay–Sau. Anita, Devendra–Sau. Jyoti Neema">मदनमोहन–सौ. निर्मला नीमा, संजय–सौ. किरण नीमा, अभय–सौ. मधु नीमा, विजय–सौ. अनिता नीमा, देवेन्द्र–सौ. ज्योति नीमा</span></p>
+          <p><strong data-hi="स्वागतातुर् :" data-en="Welcomers:">स्वागतातुर् :</strong> <span data-hi="सौ. रत्ना–अन्तेश, सौ. सीमा–शिवेन्द्र, सौ. तनु–देवांश, सौ. शिवानी–अमन, सौ. श्रृद्धा–अंकित, सौ. हर्षिता–दर्शन नीमा, अक्षत, नमन, अंशिका, दिव्या" data-en="Sau. Ratna–Antesh, Sau. Seema–Shivendra, Sau. Tanu–Devansh, Sau. Shivani–Aman, Sau. Shraddha–Ankit, Sau. Harshita–Darshan Neema, Akshat, Naman, Anshika, Divya">सौ. रत्ना–अन्तेश, सौ. सीमा–शिवेन्द्र, सौ. तनु–देवांश, सौ. शिवानी–अमन, सौ. श्रृद्धा–अंकित, सौ. हर्षिता–दर्शन नीमा, अक्षत, नमन, अंशिका, दिव्या</span></p>
+          <p><strong data-hi="दर्शनाभिलाषी :" data-en="Awaiting:">दर्शनाभिलाषी :</strong> <span data-hi="सौ. प्रज्ञा–सपन जी, सौ. लेहा–रवि जी, सौ. श्रुति–सुधीर जी" data-en="Sau. Pragya–Sapan Ji, Sau. Leha–Ravi Ji, Sau. Shruti–Sudhir Ji">सौ. प्रज्ञा–सपन जी, सौ. लेहा–रवि जी, सौ. श्रुति–सुधीर जी</span></p>
+        </div>
+
+        <p class="footer-note" data-hi="आपके आगमन को प्रतीक्षारत — समस्त नीमा परिवार, उज्जैन (म.प्र.)" data-en="Awaiting your gracious presence — The Neema Family, Ujjain">आपके आगमन को प्रतीक्षारत — समस्त नीमा परिवार, उज्जैन (म.प्र.)</p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- MOBILE BOTTOM NAVIGATION BAR -->
+  <nav class="bottom-nav" id="bottom-nav" aria-hidden="true">
+    <button id="prev-page-btn" class="nav-arrow-btn" type="button">⬅ <span data-hi="पिछला" data-en="Prev">पिछला</span></button>
+    <span id="page-indicator" class="page-indicator">1 / 8</span>
+    <button id="next-page-btn" class="nav-arrow-btn primary" type="button"><span data-hi="अगला" data-en="Next">अगला</span> ➔</button>
+  </nav>
+
+  <!-- Guest Link Generator Modal -->
+  <div id="share-modal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-backdrop" id="modal-backdrop"></div>
+    <div class="modal-box">
+      <button class="modal-close" id="modal-close" type="button">✕</button>
+      <h3 data-hi="पर्सनलाइज्ड गेस्ट लिंक बनाएं" data-en="Create Personalized Guest Link">पर्सनलाइज्ड गेस्ट लिंक बनाएं</h3>
+      <p data-hi="मेहमान का नाम लिखें — लिंक खोलते ही उनका नाम स्वागत में दिखेगा!" data-en="Type guest name to create a personalized WhatsApp invite link!">मेहमान का नाम लिखें — लिंक खोलते ही उनका नाम स्वागत में दिखेगा!</p>
+      <input type="text" id="custom-guest-input" placeholder="उदा. श्री शर्मा परिवार" />
+      <div class="generated-link-wrap">
+        <input type="text" id="generated-link-output" readonly />
+        <button id="copy-link-btn" type="button" data-hi="कॉपी" data-en="Copy">कॉपी</button>
+      </div>
+      <a id="wa-share-custom" class="wa-btn full-width" target="_blank" rel="noopener" href="#" data-hi="WhatsApp पर भेजें 💬" data-en="Share on WhatsApp 💬">WhatsApp पर भेजें 💬</a>
+    </div>
+  </div>
+
+  <audio id="mantra-audio" preload="none" loop>
+    <source src="audio/vakratunda-mahakaya.mp3" type="audio/mpeg" />
+  </audio>
+
+  <script src="script.js"></script>
+</body>
+</html>
